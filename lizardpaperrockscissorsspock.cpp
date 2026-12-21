@@ -14,7 +14,7 @@ bool ribi::DoesBeat(
     case Lprss::paper: return rhs == Lprss::spock || rhs == Lprss::rock;
     case Lprss::rock: return rhs == Lprss::scissors || rhs == Lprss::lizard;
     case Lprss::scissors: return rhs == Lprss::paper || rhs == Lprss::lizard;
-    case Lprss::spock: return rhs == Lprss::rock || rhs == Lprss::scissors;
+    case Lprss::spock: break;
   }
   /*
   const int a{static_cast<int>(lhs)};
@@ -22,6 +22,6 @@ bool ribi::DoesBeat(
   return (a + 4) % 5 == b
     || (a + 2) % 5 == b;
   */
-  assert(!"Should not get here");
-  return false;
+  assert(lhs == Lprss::spock);
+  return rhs == Lprss::rock || rhs == Lprss::scissors;
 }

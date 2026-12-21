@@ -1,7 +1,6 @@
 #include "qtlizardpaperrockscissorsspockmaindialog.h"
 
 #include <cassert>
-#include <iostream>
 
 #include "lizardpaperrockscissorsspocksimulation.h"
 #include "qtlizardpaperrockscissorsspockwidget.h"
@@ -11,15 +10,7 @@
 QtLizardPaperRockScissorsSpockMainDialog::QtLizardPaperRockScissorsSpockMainDialog(QWidget *parent) :
   ribi::QtHideAndShowDialog(parent),
   ui(new Ui::QtLizardPaperRockScissorsSpockMainDialog),
-  m_widget{
-    new QtLizardPaperRockScissorsSpockWidget(
-      600,
-      400,
-      //LizardPaperRockScissorsSpockSimulation::Initialization::random,
-      ribi::lprss::Simulation::Initialization::random,
-      this
-    )
-  }
+  m_widget{new QtLizardPaperRockScissorsSpockWidget(600, 400, ribi::lprss::Simulation::Initialization::random, this)}
 {
   ui->setupUi(this);
 
@@ -46,20 +37,8 @@ void QtLizardPaperRockScissorsSpockMainDialog::OnAnyChange()
   using Init = ribi::lprss::Simulation::Initialization;
   const std::string text{
    ui->box_initialization_type->currentText().toStdString()};
-  Init init = Init::random;
-  if (text == "Vertical bands")
-  {
-    init = Init::vertical_bands;
-  }
-  else if (text == "Random")
-  {
-    init = Init::random;
-  }
-  else
-  {
-    std::cerr << text << std::endl;
-    assert(!"Should not get here");
-  }
+  assert(text == "Vertical bands" || text == "Random");
+  const Init init = text == "Vertical bands" ? Init::vertical_bands : Init::random;
 
   m_widget->SetAll(
     ui->box_width->value(),

@@ -70,10 +70,7 @@ void QtLizardPaperRockScissorsSpockWidget::OnTimer()
 void QtLizardPaperRockScissorsSpockWidget::paintEvent(QPaintEvent *)
 {
   QPainter painter(this);
-  painter.drawPixmap(
-    this->rect(),
-    m_pixmap
-  );
+  painter.drawPixmap(this->rect(), m_pixmap);
 }
 
 void QtLizardPaperRockScissorsSpockWidget::SetAll(
