@@ -4,3 +4,8 @@ LizardPaperRockScissorsSpock
 Richèl
 codecov
 io
+CI
+GoatCounter
+Zensical
+ID
+GPL
